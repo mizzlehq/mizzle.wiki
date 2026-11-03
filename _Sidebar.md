@@ -1,0 +1,16 @@
+**mizzle**
+
+- [Home](Home)
+- [Getting started](Getting-started)
+- [Schema](Schema)
+- [Queries](Queries)
+- [Relational queries](Relational-queries)
+- [Transactions and errors](Transactions-and-errors)
+- [Migrations and database objects](Migrations-and-database-objects)
+- [Bulk, streaming and LISTEN](Bulk-streaming-and-LISTEN)
+- [pgvector](pgvector)
+- [Pydantic, Supabase, Studio](Pydantic-Supabase-Studio)
+- [CLI](CLI)
+- [Production](Production)
+- [API reference](https://mizzle.readthedocs.io/en/latest/reference/mizzle/)
+- [Changelog](Changelog)
