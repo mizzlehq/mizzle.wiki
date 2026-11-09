@@ -8,7 +8,7 @@
 - [Relational queries](Relational-queries)
 - [Transactions and errors](Transactions-and-errors)
 - [Migrations and database objects](Migrations-and-database-objects)
-- [Bulk and streaming](Bulk-and-streaming)
+- [Bulk, COPY and LISTEN](Bulk-COPY-and-LISTEN)
 - [pgvector](pgvector)
 - [Pydantic, Supabase, Studio](Pydantic-Supabase-Studio)
 - [CLI](CLI)

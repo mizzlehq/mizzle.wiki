@@ -538,7 +538,7 @@ upserted = await db.insert_many(
 ```
 
 `on_conflict` is an insert without values; every batch gets its conflict clause (see
-[Bulk and streaming](Bulk-and-streaming)).
+[Bulk, COPY and LISTEN](Bulk-COPY-and-LISTEN)).
 
 ## Update and delete
 

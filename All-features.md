@@ -240,16 +240,33 @@ await db.merge(Users).using(Imports).on(eq(Users.email, Imports.email)).when_mat
 ).when_not_matched_then_insert({"email": Imports.email, "name": Imports.name})
 ```
 
-**Bulk insert.** Many rows in batches, one transaction. [More](Bulk-and-streaming#insert_many)
+**Bulk insert.** Many rows in batches, one transaction. [More](Bulk-COPY-and-LISTEN#insert_many)
 
 ```python
 await db.insert_many(Users, rows, batch_size=1000)
 ```
 
-**Streaming.** Large results from a server-side cursor. [More](Bulk-and-streaming#stream)
+**Streaming.** Large results from a server-side cursor. [More](Bulk-COPY-and-LISTEN#stream)
 
 ```python
 async for user in db.select().from_(Users).stream(batch_size=1000): ...
+```
+
+**COPY.** The fastest bulk load, and exports to CSV, text or binary.
+[More](Bulk-COPY-and-LISTEN#copy_into)
+
+```python
+await db.copy_into(Users, rows)
+await db.copy_to(db.select().from_(Users), "users.csv", header=True)
+```
+
+**LISTEN / NOTIFY.** Notifications with reconnects, JSON payloads and a queue limit.
+[More](Bulk-COPY-and-LISTEN#listen-and-notify)
+
+```python
+async with db.listen("orders", decode=json.loads) as events:
+    async for event in events: ...
+await db.notify("orders", {"id": 7})
 ```
 
 ## Relational queries
@@ -392,6 +409,13 @@ mizzle typegen --out app/types.py
 ```python
 db = await Database.connect(url, replicas=[replica_url], pool_size=20, query_timeout=5)
 await db.primary.select().from_(Users)  # read your own write
+```
+
+**Faster JSON reads.** With orjson installed, json and jsonb values are parsed 1.5 to 3
+times faster, with the same values.
+
+```bash
+pip install "mizzle[speed]"
 ```
 
 For what mizzle does not do, see [Known gaps](Known-gaps).
