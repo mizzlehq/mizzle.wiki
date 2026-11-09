@@ -341,6 +341,13 @@ mizzle generate --rename users.name=full_name
 mizzle generate --allow-data-loss
 ```
 
+**Enum values.** Added, renamed, removed or reordered, with the rows converted.
+[More](Migrations-and-database-objects#enum-values)
+
+```bash
+mizzle generate --rename status.done=finished
+```
+
 **Custom migrations.** Your own SQL, in the same history. [More](Migrations-and-database-objects#custom-migrations)
 
 ```bash
