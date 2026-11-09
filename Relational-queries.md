@@ -192,7 +192,7 @@ async with aclosing(db.query(Users).find_many(with_={"posts": True}).stream()) a
 ```
 
 `aclosing` (from `contextlib`) releases the connection right away if you break out of the
-loop early. See [Bulk and streaming](Bulk-streaming-and-LISTEN).
+loop early. See [Bulk and streaming](Bulk-and-streaming).
 
 ## Typing
 

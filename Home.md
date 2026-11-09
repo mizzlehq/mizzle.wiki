@@ -145,7 +145,7 @@ BENCH_CLIENTS=50 BENCH_POOL=8 uv run ...  # the concurrent run
 
 Joins, subqueries, CTEs, window functions, `UNION`, `CASE` and typed SQL functions;
 identity, generated and auto-updated columns; pgvector and full-text search; views, row-level
-security, roles, functions and triggers in migrations; streaming, `COPY`, `LISTEN`/`NOTIFY`;
+security, policies and roles in migrations (custom migrations for the rest); streaming and batched inserts;
 read replicas, timeouts and retries. See the
 [changelog](https://mizzle.readthedocs.io/en/latest/https:/github.com/mizzlehq/mizzle/blob/main/CHANGELOG/) for examples.
 
